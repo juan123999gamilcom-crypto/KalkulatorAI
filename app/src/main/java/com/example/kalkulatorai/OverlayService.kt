@@ -31,11 +31,10 @@ class OverlayService : Service() {
     private val hideBubble = Runnable { bubble?.visibility = View.GONE }
 
     private val messages = listOf(
-        "Halo! Aku AI KJ.",
-        "Hitungan siap!",
-        "Mantap, lanjutkan!",
-        "Aku bantu hitung ya.",
-        "Coba angka lain juga."
+        "Ketuk aku untuk bertanya!",
+        "hai sayang?",
+        "Aku siap membantu!",
+        "Tanya apa saja, aku jawab!"
     )
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -115,7 +114,10 @@ class OverlayService : Service() {
                     wm.updateViewLayout(box, lp)
                 }
                 MotionEvent.ACTION_UP -> {
-                    if (!moved) talk()
+                    if (!moved) {
+                        talk()
+                        openAsk()
+                    }
                 }
             }
             true
@@ -131,6 +133,12 @@ class OverlayService : Service() {
         tv.visibility = View.VISIBLE
         handler.removeCallbacks(hideBubble)
         handler.postDelayed(hideBubble, 2200)
+    }
+
+    private fun openAsk() {
+        val intent = Intent(this, AskActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        startActivity(intent)
     }
 
     override fun onDestroy() {
