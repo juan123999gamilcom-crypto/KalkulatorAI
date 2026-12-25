@@ -18,19 +18,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Pasang Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Pasang Gradle
-        uses: gradle/actions/setup-gradle@v3
+      - name: Pasang Gradle 8.5
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.5'
 
+      - name: Cek daftar file project
+        run: find . -path ./.git -prune -o -type f -print
+
       - name: Build APK debug
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Unggah APK
         uses: actions/upload-artifact@v4
         with:
           name: KalkulatorAI-APK
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
